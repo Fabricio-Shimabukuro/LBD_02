@@ -1,0 +1,107 @@
+CREATE DATABASE oficina;
+USE oficina;
+  
+CREATE TABLE Oficina (
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
+    cnpj VARCHAR(18) NOT NULL UNIQUE,
+    nome VARCHAR(100) NOT NULL,
+    responsavel VARCHAR(100),
+    telefone VARCHAR(20),
+    email VARCHAR(100)
+);
+ 
+CREATE TABLE Teste (
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
+    pontuacao DECIMAL(5,2),
+    resultado VARCHAR(50),
+    recomendacoes TEXT
+);
+ 
+CREATE TABLE Fabricante (
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    telefone VARCHAR(20),
+    email VARCHAR(100),
+    responsavel VARCHAR(100)
+);
+ 
+CREATE TABLE Modelo (
+    codigo_modelo INT PRIMARY KEY AUTO_INCREMENT,
+    tipo VARCHAR(50),
+    peso DECIMAL(8,2),
+    fabricante INT,
+    horaTeste INT,
+    FOREIGN KEY (fabricante) REFERENCES Fabricante(codigo)
+);
+ 
+CREATE TABLE Maquina (
+    numero_registro INT PRIMARY KEY AUTO_INCREMENT,
+    ano_fabricacao YEAR,
+    horas_uso INT,
+    modelo INT,
+    FOREIGN KEY (modelo) REFERENCES Modelo(codigo_modelo)
+);
+ 
+CREATE TABLE Tecnico (
+    codigo_funcional INT PRIMARY KEY AUTO_INCREMENT,
+    endereco VARCHAR(150),
+    telefone VARCHAR(20),
+    salario DECIMAL(10,2),
+    qualificacao VARCHAR(100)
+);
+ 
+CREATE TABLE Oficina_Controla_Teste (
+    oficina INT,
+    teste INT,
+    PRIMARY KEY (oficina, teste),
+    FOREIGN KEY (oficina) REFERENCES Oficina(codigo),
+    FOREIGN KEY (teste) REFERENCES Teste(codigo)
+);
+ 
+CREATE TABLE Oficina_Tem_Teste (
+    oficina INT,
+    teste INT,
+    PRIMARY KEY (oficina, teste),
+    FOREIGN KEY (oficina) REFERENCES Oficina(codigo),
+    FOREIGN KEY (teste) REFERENCES Teste(codigo)
+);
+ 
+CREATE TABLE Oficina_Acolhe_Modelo (
+    oficina INT,
+    modelo INT,
+    PRIMARY KEY (oficina, modelo),
+    FOREIGN KEY (oficina) REFERENCES Oficina(codigo),
+    FOREIGN KEY (modelo) REFERENCES Modelo(codigo_modelo)
+);
+ 
+CREATE TABLE Tecnico_Trabalha_Oficina (
+    tecnico INT,
+    oficina INT,
+    PRIMARY KEY (tecnico, oficina),
+    FOREIGN KEY (tecnico) REFERENCES Tecnico(codigo_funcional),
+    FOREIGN KEY (oficina) REFERENCES Oficina(codigo)
+);
+ 
+CREATE TABLE Tecnico_Perito_Modelo (
+    tecnico INT,
+    modelo INT,
+    PRIMARY KEY (tecnico, modelo),
+    FOREIGN KEY (tecnico) REFERENCES Tecnico(codigo_funcional),
+    FOREIGN KEY (modelo) REFERENCES Modelo(codigo_modelo)
+);
+ 
+CREATE TABLE Tecnico_Faz_Teste (
+    tecnico INT,
+    teste INT,
+    PRIMARY KEY (tecnico, teste),
+    FOREIGN KEY (tecnico) REFERENCES Tecnico(codigo_funcional),
+    FOREIGN KEY (teste) REFERENCES Teste(codigo)
+);
+
+CREATE TABLE Maquina_Possui_Modelo(
+  maquina INT,
+  modelo INT,
+  PRIMARY KEY (maquina, modelo),
+  FOREIGN KEY (maquina) REFERENCES Maquina(numero_registro),
+  FOREIGN KEY (modelo) REFERENCES Modelo(codigo_modelo)
+);
